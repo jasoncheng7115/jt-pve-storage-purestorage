@@ -564,6 +564,36 @@ pvesm add purestorage pure1 \
     --content images,rootdir
 ```
 
+### Setup from the web interface (Proxmox VE 9.3 and later)
+
+Proxmox VE 9.3 builds the add and edit dialog for third-party storage plugins
+from the plugin's schema. Open **Datacenter > Storage > Add** and pick
+**Pure Storage FlashArray** under **Custom Plugins**. Proxmox VE 9.2 and
+earlier have no dialog for third-party plugins; use `pvesm` there.
+
+This needs 1.1.40 or later, and `pvedaemon` and `pveproxy` restarted after
+the upgrade. An older plugin, or a service still running it, lists the type
+as `purestorage` with field names instead of titles.
+
+| Field | Option | Notes |
+|-------|--------|-------|
+| Management Address (vir0) | `pure-portal` | Set only when adding; read-only afterwards. Use the virtual IP, see [Management address](#management-address-use-the-virtual-ip) |
+| API Token / Username / Password | `pure-api-token`, `pure-username`, `pure-password` | Token and password are password fields, stored in `/etc/pve/priv/storage/` as with `pvesm` |
+| Protocol, Pod, Host Mode, Target, Verify TLS Certificate | `pure-protocol`, `pure-pod`, `pure-host-mode`, `target`, `pure-ssl-verify` | Main section |
+| Timeouts, Rescan Interval, Cluster Name, Pod reporting | `pure-*-timeout`, `pure-activate-deadline`, `pure-rescan-interval`, `pure-cluster-name`, `pure-pod-*` | Shown only with **Advanced** ticked |
+
+When editing:
+
+- **API Token** and **Password** show `Unchanged`. The stored value is never
+  sent to the browser; leave the field empty to keep it.
+- Clearing any other field removes that option from `storage.cfg`, the same as
+  `pvesm set --delete`.
+- Do not change **Pod**, **Cluster Name** or **Host Mode** on a storage that
+  already has disks. **Pod** decides where the plugin looks for its Volumes;
+  **Cluster Name** and **Host Mode** decide which host object on the array the
+  disks are connected to. Changing any of them leaves the existing disks
+  unreachable until it is set back.
+
 ### Capacity and Permission Isolation: Pod and Realm
 
 The plugin connects to the array via REST API and creates Volumes on

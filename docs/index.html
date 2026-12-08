@@ -714,9 +714,17 @@
 <span class="output"># Name      Type         Status  Total   Used  Available
 # pure1     purestorage  active  ...     ...   ...</span></pre>
 
+    <h3 class="subsection-title" id="web-ui">
+        <span class="lang-en">Add Storage from the Web Interface (Proxmox VE 9.3+)</span>
+        <span class="lang-zh">從網頁介面新增儲存（Proxmox VE 9.3 起）</span>
+    </h3>
+    <p>
+        <span class="lang-en">Proxmox VE 9.3 builds the add and edit dialog for third-party storage plugins from the plugin's schema. Open <strong>Datacenter &gt; Storage &gt; Add</strong> and pick <strong>Pure Storage FlashArray</strong> under <strong>Custom Plugins</strong>. Every option has a title; the timeouts, rescan interval, cluster name and pod reporting options appear only with <strong>Advanced</strong> ticked. This needs 1.1.40 or later, and <code>pvedaemon</code> and <code>pveproxy</code> restarted after the upgrade; an older plugin is listed as <code>purestorage</code> with bare option names.</span>
+        <span class="lang-zh">Proxmox VE 9.3 會依外掛的 schema 產生第三方儲存外掛的新增與編輯對話框。開啟<strong>資料中心 &gt; 儲存 &gt; 新增</strong>，在 <strong>Custom Plugins</strong> 下選擇 <strong>Pure Storage FlashArray</strong>。每個選項都有標題；各項 Timeout、Rescan Interval、Cluster Name 與 Pod 回報方式要勾選<strong>進階</strong>才會顯示。需要 1.1.40 以上，且升級後要重新啟動 <code>pvedaemon</code> 與 <code>pveproxy</code>；外掛較舊時會顯示為 <code>purestorage</code>，欄位只有選項名稱。</span>
+    </p>
     <div class="alert alert--info">
-        <span class="lang-en"><strong>Note:</strong> This is a custom/third-party storage plugin. It is NOT listed in the Web UI "Add Storage" dropdown -- storage must be added via CLI (<code>pvesm add</code>). After adding, the storage will appear in the Web UI storage list and support all VM operations normally.</span>
-        <span class="lang-zh"><strong>注意：</strong>這是第三方自訂儲存 plugin，不會出現在 Web UI 的「新增儲存」下拉選單中 -- 必須透過 CLI (<code>pvesm add</code>) 新增。新增後，儲存會出現在 Web UI 的儲存清單中，並正常支援所有 VM 操作。</span>
+        <span class="lang-en"><strong>When editing:</strong> <strong>Management Address (vir0)</strong> is read-only. <strong>API Token</strong> and <strong>Password</strong> show <code>Unchanged</code>; the stored value is never sent to the browser, so leave the field empty to keep it. Clearing any other field removes that option, the same as <code>pvesm set --delete</code>. Do not change <strong>Pod</strong>, <strong>Cluster Name</strong> or <strong>Host Mode</strong> on a storage that already has disks: Pod decides where the plugin looks for its Volumes, and the other two decide which host object the disks are connected to, so the existing disks become unreachable until the value is set back.<br><br><strong>Proxmox VE 9.2 and earlier</strong> have no dialog for third-party plugins; add and change the storage with <code>pvesm</code>. On every version the storage appears in the Web UI storage list once added and supports all guest operations.</span>
+        <span class="lang-zh"><strong>編輯時：</strong><strong>Management Address (vir0)</strong> 為唯讀。<strong>API Token</strong> 與 <strong>Password</strong> 顯示 <code>Unchanged</code>；儲存的值不會傳到瀏覽器，欄位留空即保留原值。清空其他欄位會移除該選項，等同 <code>pvesm set --delete</code>。已有磁碟的儲存不要修改 <strong>Pod</strong>、<strong>Cluster Name</strong> 或 <strong>Host Mode</strong>：Pod 決定外掛到哪裡找它的 Volume，另外兩項決定磁碟連到陣列上的哪個主機物件，改了之後既有磁碟會無法存取，直到改回原值。<br><br><strong>Proxmox VE 9.2 以前</strong>沒有第三方外掛的對話框，新增與修改儲存請使用 <code>pvesm</code>。不論哪個版本，新增後儲存都會出現在 Web UI 的儲存清單中，並支援所有 guest 操作。</span>
     </div>
 </section>
 

@@ -522,6 +522,25 @@ pvesm add purestorage pure1 \
     --content images,rootdir
 ```
 
+### 從網頁介面設定（Proxmox VE 9.3 起）
+
+Proxmox VE 9.3 會依外掛的 schema 產生第三方儲存外掛的新增與編輯對話框。開啟 **資料中心 > 儲存 > 新增**，在 **Custom Plugins** 下選擇 **Pure Storage FlashArray**。Proxmox VE 9.2 以前沒有第三方外掛的對話框，請使用 `pvesm`。
+
+需要 1.1.40 以上，且升級後要重新啟動 `pvedaemon` 與 `pveproxy`。外掛較舊、或服務仍在執行舊版時，類型會顯示為 `purestorage`，欄位顯示選項名稱而非標題。
+
+| 欄位 | 選項 | 說明 |
+|------|------|------|
+| Management Address (vir0) | `pure-portal` | 只在新增時設定，之後唯讀。請使用虛擬 IP，見「管理位址：必須用虛擬 IP」 |
+| API Token／Username／Password | `pure-api-token`、`pure-username`、`pure-password` | Token 與密碼是密碼欄位，與 `pvesm` 一樣存放在 `/etc/pve/priv/storage/` |
+| Protocol、Pod、Host Mode、Target、Verify TLS Certificate | `pure-protocol`、`pure-pod`、`pure-host-mode`、`target`、`pure-ssl-verify` | 主要區 |
+| 各項 Timeout、Rescan Interval、Cluster Name、Pod 回報方式 | `pure-*-timeout`、`pure-activate-deadline`、`pure-rescan-interval`、`pure-cluster-name`、`pure-pod-*` | 勾選 **進階** 後才顯示 |
+
+編輯時：
+
+- **API Token** 與 **Password** 顯示 `Unchanged`。儲存的值不會傳到瀏覽器；欄位留空即保留原值。
+- 清空其他欄位會把該選項從 `storage.cfg` 移除，等同 `pvesm set --delete`。
+- 已有磁碟的儲存不要修改 **Pod**、**Cluster Name** 或 **Host Mode**。**Pod** 決定外掛到哪裡找它的 Volume；**Cluster Name** 與 **Host Mode** 決定磁碟連到陣列上的哪個主機物件。任何一項改了，既有磁碟都會無法存取，直到改回原值。
+
 ### 容量與權限隔離：Pod 與 Realm
 
 外掛透過 REST API 連接陣列，並依需求動態建立 Volume。預設情況下，
